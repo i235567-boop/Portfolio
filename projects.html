@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Sumyyah Saeed</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card{
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .project-card:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project-img-area{
+      height: 190px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .project-img-area img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .project-img-area img{
+      transform: scale(1.04);
+    }
+
+    .status-badge{
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: var(--radius-btn);
+      backdrop-filter: blur(8px);
+    }
+
+    .status-done{
+      background: rgba(5,150,105,0.85);  color: white; 
+    }
+
+    .status-active{
+      background: rgba(37,99,235,0.85);  color: white; 
+    }
+
+    .status-research{
+      background: rgba(124,58,237,0.85); color: white; 
+    }
+
+    .project-body{
+      padding: 24px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-course{
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .project-title{
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .project-desc{
+      font-size: 0.9rem;
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .project-highlights{
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .project-highlights li{
+      font-size: 0.85rem;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.5;
+      margin-bottom: 5px;
+    }
+
+    .project-highlights li::before{
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: #6d176d;
+      font-weight: 700;
+    }
+
+    .project-tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+
+    .project-footer{
+      display: flex;
+      gap: 10px;
+      padding: 18px 28px 24px;
+      border-top: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-dot">SS</div>
+        Sumyyah Saeed
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="goals.html">Goals</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="goals.html">Goals</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="tag">Projects</div>
+      <h1>What I've Built</h1>
+      <p>From blockchain dApps to econometric research — here's a full look at my project portfolio.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="projects-grid">
+
+        <div class="project-card anim-fade-up delay-1">
+          <div class="project-img-area proj-bg-1">
+            <img src="gallery/cosmic-dapp.jpg" alt="Cosmic Odyssey dApp" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Blockchain Technology for Business | A+</div>
+            <div class="project-title">Cosmic Odyssey DAO — Decentralized Application</div>
+            <p class="project-desc">
+              A fully functional space-themed dApp featuring a custom ERC-20 token economy, 
+              DAO governance, staking mechanism, and planet discovery rewards — deployed on 
+              Sepolia Testnet with a responsive React frontend.
+            </p>
+            <ul class="project-highlights">
+              <li>Custom ERC-20 token with minting, staking, and burn functions</li>
+              <li>DAO voting system with on-chain governance features</li>
+              <li>MetaMask wallet integration for secure Web3 transactions</li>
+              <li>Responsive frontend with 8+ smart contract functions</li>
+              <li>Deployed live on Sepolia Testnet</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-violet">Solidity</span>
+              <span class="badge badge-blue">React.js</span>
+              <span class="badge badge-teal">ethers.js</span>
+              <span class="badge badge-gold">MetaMask</span>
+              <span class="badge badge-green">Sepolia Testnet</span>
+              <span class="badge badge-violet">Remix IDE</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-2">
+          <div class="project-img-area proj-bg-2">
+            <img src="gallery/bpmn.png" alt="Enterprise System" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Enterprise Information Systems</div>
+            <div class="project-title">Enterprise E-Commerce System — Systems Limited Case Study</div>
+            <p class="project-desc">
+              A full working MVP comprising 4 integrated user interfaces built for a 
+              real-world case study of Systems Limited. Included comprehensive business 
+              process analysis and SAP integration mapping.
+            </p>
+            <ul class="project-highlights">
+              <li>Customer Portal, Admin Dashboard, Delivery App & Warehouse System</li>
+              <li>Stakeholder interviews and business process analysis</li>
+              <li>15+ key business processes modelled with BPMN on Archimate</li>
+              <li>End-to-end order fulfilment workflow architecture</li>
+              <li>Mapped processes to EIS modules (SAP-aligned)</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-blue">HTML/CSS/JS</span>
+              <span class="badge badge-teal">SQL</span>
+              <span class="badge badge-violet">BPMN</span>
+              <span class="badge badge-gold">Archimate</span>
+              <span class="badge badge-green">SAP</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-3">
+          <div class="project-img-area proj-bg-3">
+            <img src="gallery/crypto-research.png" alt="Crypto Research" />
+            <span class="status-badge status-research">Research</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Basic Econometrics</div>
+            <div class="project-title">Cryptocurrency Market Dynamics — Academic Research Paper</div>
+            <p class="project-desc">
+              <em>"Are Bitcoin and Ethereum Safe Havens or Risk Assets? Analyzing Dynamic 
+              Relationships Between VIX, Investor Sentiment, and Cryptocurrency Returns"</em>
+            </p>
+            <ul class="project-highlights">
+              <li>Time-series analysis of crypto behavior during market stress periods</li>
+              <li>Advanced models: GARCH, VAR, VECM, ARDL</li>
+              <li>Granger causality tests and stationarity diagnostics (ADF, PP)</li>
+              <li>OLS assumption validation and residual analysis</li>
+              <li>Published academic paper with policy implications</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-blue">Stata</span>
+              <span class="badge badge-teal">EViews</span>
+              <span class="badge badge-gold">Excel</span>
+              <span class="badge badge-violet">GARCH</span>
+              <span class="badge badge-green">VECM/ARDL</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px; cursor:default; opacity:0.6;">
+              Paper (Private)
+            </span>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-4">
+          <div class="project-img-area proj-bg-4">
+            <img src="gallery/fintech-plan.png" alt="Planet Beyond" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Entrepreneurship</div>
+            <div class="project-title">Planet Beyond FinTech — Entrepreneurial Business Plan</div>
+            <p class="project-desc">
+              Comprehensive business analysis of a Pakistani fintech startup. Evaluated 
+              the business model, revenue streams, and competitive landscape, culminating 
+              in a bootstrap marketing strategy.
+            </p>
+            <ul class="project-highlights">
+              <li>Business Model Canvas and revenue stream analysis</li>
+              <li>Porter's Five Forces and feasibility assessment</li>
+              <li>Competitive strategy and market positioning analysis</li>
+              <li>Social media strategy, branding, and customer acquisition plan</li>
+              <li>Bootstrap marketing plan design</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-blue">Strategy</span>
+              <span class="badge badge-teal">Market Analysis</span>
+              <span class="badge badge-violet">BMC</span>
+              <span class="badge badge-gold">Porter's 5 Forces</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <span class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px; cursor:default; opacity:0.6;">
+              Report (Private)
+            </span>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-1">
+          <div class="project-img-area proj-bg-5">
+            <img src="gallery/escape-room.png" alt="Escape Room Booking" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Database Systems</div>
+            <div class="project-title">Escape Room Booking System</div>
+            <p class="project-desc">
+              A fully functional database-backed booking management system for an escape 
+              room business, featuring SQL schema design and a user-friendly management 
+              interface built in MS Access.
+            </p>
+            <ul class="project-highlights">
+              <li>Complete SQL schema design with normalization</li>
+              <li>MS Access management interface for booking operations</li>
+              <li>CRUD operations: Create, Read, Update, Delete bookings</li>
+              <li>Entity-Relationship Diagram and database documentation</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-blue">SQL</span>
+              <span class="badge badge-teal">MS Access</span>
+              <span class="badge badge-violet">Database Design</span>
+              <span class="badge badge-green">ER Diagram</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-2">
+          <div class="project-img-area proj-bg-6">
+            <img src="gallery/financial-tool.png" alt="Financial Tool" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Financial Management / Data Analysis</div>
+            <div class="project-title">Financial Statements Analysis Tool</div>
+            <p class="project-desc">
+              An automated Excel tool for financial performance evaluation — calculating 
+              key ratios, forecasting future values, and generating visual summaries using 
+              IBM SPSS for statistical validation.
+            </p>
+            <ul class="project-highlights">
+              <li>Automated ratio analysis: liquidity, profitability, leverage</li>
+              <li>Financial forecasting using regression and trend analysis</li>
+              <li>Visual dashboards with dynamic Excel charts</li>
+              <li>IBM SPSS for statistical correlation and validation</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-green">MS Excel</span>
+              <span class="badge badge-blue">IBM SPSS</span>
+              <span class="badge badge-gold">Financial Analysis</span>
+              <span class="badge badge-teal">Data Visualization</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-3">
+          <div class="project-img-area proj-bg-7">
+            <img src="gallery/diet-planner.png" alt="Diet Planner" />
+            <span class="status-badge status-done">Completed</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Object-Oriented Programming</div>
+            <div class="project-title">Diet Planner Application</div>
+            <p class="project-desc">
+              A C++ application demonstrating object-oriented programming principles. 
+              Allows users to plan daily meals, track nutritional intake, and manage 
+              dietary preferences through a structured class hierarchy.
+            </p>
+            <ul class="project-highlights">
+              <li>OOP principles: inheritance, encapsulation, polymorphism</li>
+              <li>Meal tracking and calorie calculation features</li>
+              <li>File I/O for saving and loading user dietary plans</li>
+              <li>Clean class design with documented code</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-violet">C++</span>
+              <span class="badge badge-blue">OOP</span>
+              <span class="badge badge-teal">File I/O</span>
+              <span class="badge badge-gold">Data Structures</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+        <div class="project-card anim-fade-up delay-4">
+          <div class="project-img-area proj-bg-8">
+            <img src="gallery/portfolio-screenshot.png" alt="Portfolio" />
+            <span class="status-badge status-active">Live</span>
+          </div>
+          <div class="project-body">
+            <div class="project-course">Web Programming</div>
+            <div class="project-title">Personal Portfolio Website</div>
+            <p class="project-desc">
+              This very portfolio — a 7-page responsive website built from scratch 
+              using pure HTML and CSS. Designed with a FinTech aesthetic theme, 
+              featuring CSS Grid, Flexbox, animations, and full media query responsiveness.
+            </p>
+            <ul class="project-highlights">
+              <li>7 fully-designed pages with consistent navigation</li>
+              <li>CSS Grid & Flexbox for all layouts</li>
+              <li>CSS animations with @keyframes and stagger delays</li>
+              <li>Mobile-first responsive design with media queries</li>
+              <li>Custom CSS variables, no CSS frameworks used</li>
+            </ul>
+            <div class="project-tags">
+              <span class="badge badge-blue">HTML5</span>
+              <span class="badge badge-violet">CSS3</span>
+              <span class="badge badge-teal">Flexbox/Grid</span>
+              <span class="badge badge-gold">Responsive</span>
+              <span class="badge badge-green">CSS Animations</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <a href="https://github.com/i235567-boop" target="_blank" class="btn btn-outline" style="font-size:0.82rem; padding:10px 18px;">
+              GitHub →
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Sumyyah Saeed</p>
+      <p class="footer-tagline">FinTech Student · Blockchain Developer · Data Analyst · Islamabad, Pakistan</p>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/sumyyah-saeed-b33128b" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/i235567-boop" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        <a href="mailto:i235567@isb.nu.edu.pk" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      </div>
+      <div class="divider-footer"></div>
+      <p class="footer-bottom">© 2024 Sumyyah Saeed · FAST NUCES Islamabad · BSFT 2023–2027</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">↑</button>
+
+</body>
+</html>

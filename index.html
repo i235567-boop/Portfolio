@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumyyah Saeed — FinTech Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .hero-section{
+      padding: 40px 0 56px;
+    }
+
+    .hero-card{
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb; 
+      overflow: hidden;
+    }
+
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 58% 42%;
+      min-height: 520px;
+    }
+
+    .hero-content-panel{
+      background: linear-gradient(135deg, #fbfaff 0%, #f5f7ff 100%);
+      padding: 52px 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content-panel::before{
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, 0.08);
+      top: -100px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .hero-content-panel::after{
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.06);
+      bottom: -60px;
+      left: 40px;
+      pointer-events: none;
+    }
+
+    .hero-tag{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7c3aed;
+      background: rgba(124, 58, 237, 0.1);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+      width: fit-content;
+    }
+
+    .hero-tag .dot{
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7c3aed;
+      animation: blink 1.6s ease-in-out infinite;
+    }
+
+    @keyframes blink{
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    .hero-headline{
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 3.8vw, 3.2rem);
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-headline span{
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub{
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.02rem;
+      color: #4b5563;
+      line-height: 1.7;
+      max-width: 400px;
+      margin-bottom: 36px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta-row{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo-panel{
+      position: relative;
+      overflow: hidden;
+      background: #1A1830;
+    }
+
+    .hero-photo-panel img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-photo-panel::after{
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 60%,
+        rgba(15, 14, 26, 0.4) 100%
+      );
+    }
+
+    .stats-section{
+      padding: 0 0 48px;
+    }
+
+    .stats-card{
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb; 
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .stat-item{
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .stat-divider{
+      width: 1px;
+      height: 50px;
+      background: #e5e7eb; 
+      flex-shrink: 0;
+    }
+
+    .stat-num{
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-lbl{
+      font-size: 0.83rem;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .featured-section{
+      padding: 0 0 56px;
+    }
+
+    .featured-header{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .work-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .work-card{
+      border-radius: 16px;
+      padding: 36px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .work-card:hover{
+      transform: translateY(-6px);
+    }
+
+    .work-card.purple-card{
+      background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 60%, #6D28D9 100%);
+    }
+
+    .work-card.dark-card{
+      background: linear-gradient(135deg, #0F0E1A 0%, #1A1830 60%, #161424 100%);
+    }
+
+    .work-card.blue-card{
+      background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 60%, #3B82F6 100%);
+    }
+
+    .work-card.teal-card{
+      background: linear-gradient(135deg, #0E7490 0%, #0891B2 60%, #06B6D4 100%);
+    }
+
+    .work-card-top{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: auto;
+    }
+
+    .work-card-title{
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 4px;
+    }
+
+    .work-card-sub{
+      font-size: 0.83rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .work-card-emoji{
+      font-size: 3.5rem;
+      opacity: 0.85;
+      text-align: center;
+      margin: 20px 0 12px;
+    }
+
+    .work-card-bottom{
+      margin-top: auto;
+    }
+
+    .work-card-tags{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 640px){
+      .hero-content-panel{
+        padding: 36px 28px;
+      }
+      .work-grid{
+        grid-template-columns: 1fr;
+      }
+      .about-inner{
+        grid-template-columns: 1fr; 
+      }
+      .stat-divider{
+        display: none; 
+      }
+      .stats-card{
+        justify-content: flex-start; 
+      }
+      .stat-item{ 
+        min-width: 45%; 
+      }
+    }
+
+    @media(max-width: 1024px){
+      .work-grid{
+        grid-template-columns: 1fr 1fr;
+      }
+      .about-inner{ 
+        grid-template-columns: 1fr; 
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-dot">SS</div>
+        Sumyyah Saeed
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="goals.html">Goals</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html" class="active">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="goals.html">Goals</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-card anim-scale-in">
+        <div class="hero-grid">
+
+          <div class="hero-content-panel">
+            <div class="hero-tag anim-fade-up">
+              <div class="dot"></div>
+              FinTech Student · FAST NUCES Islamabad
+            </div>
+            <h1 class="hero-headline anim-fade-up delay-1">
+              Hey, I'm <span>Sumyyah</span> —<br>
+              Blockchain Dev &<br>
+              FinTech Innovator
+            </h1>
+            <p class="hero-sub anim-fade-up delay-2">
+              BSFT student with a CGPA of 3.92 building full-stack dApps, 
+              conducting econometric research, and designing enterprise 
+              information systems. Dean's &amp; Rector's List — all semesters.
+            </p>
+            <div class="hero-cta-row anim-fade-up delay-3">
+              <a href="contact.html" class="btn btn-primary">Contact Me</a>
+              <a href="projects.html" class="btn btn-outline">View Projects</a>
+
+              <div class="social-icons">
+                <a href="https://linkedin.com/in/sumyyah-saeed-b33128b" target="_blank" class="social-btn" title="LinkedIn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="https://github.com/i235567-boop" target="_blank" class="social-btn" title="GitHub">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                </a>
+                <a href="mailto:i235567@isb.nu.edu.pk" class="social-btn" title="Email">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-photo-panel">
+            <img src="sumyyah.jpg" alt="Sumyyah Saeed — FinTech Student" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-card anim-fade-up">
+        <div class="stat-item">
+          <div class="stat-num" style="color: rgb(97, 20, 97);">3.92</div>
+          <div class="stat-lbl">CGPA / 4.0</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: rgb(23, 109, 180);">5</div>
+          <div class="stat-lbl">Dean's List Semesters</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: teal;">4</div>
+          <div class="stat-lbl">Courses as Teaching Assistant</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-num" style="color: rgb(190, 169, 45);">6+</div>
+          <div class="stat-lbl">Major Projects Completed</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-header">
+        <div class="section-title" style="margin-bottom:0;">
+          <div class="tag">Featured Work</div>
+          <h2>Selected Projects</h2>
+        </div>
+        <a href="projects.html" class="btn btn-outline">View All Projects →</a>
+      </div>
+
+      <div class="work-grid">
+
+        <div class="work-card purple-card anim-fade-up delay-1">
+          <div class="work-card-top">
+            <div>
+              <div class="work-card-title">Cosmic Odyssey DAO</div>
+              <div class="work-card-sub">Decentralized Application · Blockchain</div>
+            </div>
+            <a href="projects.html" class="arrow-btn" title="View Project">↗</a>
+          </div>
+          <div class="work-card-emoji">🚀</div>
+          <div class="work-card-bottom">
+            <p style="color:rgba(255,255,255,0.75); font-size:0.88rem; line-height:1.6;">
+              Full-stack dApp with custom ERC-20 token economy, DAO voting, staking, 
+              and planet discovery rewards. Deployed on Sepolia Testnet.
+            </p>
+            <div class="work-card-tags">
+              <span class="badge badge-dark">Solidity</span>
+              <span class="badge badge-dark">ethers.js</span>
+              <span class="badge badge-dark">React</span>
+              <span class="badge badge-dark">MetaMask</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card dark-card anim-fade-up delay-2">
+          <div class="work-card-top">
+            <div>
+              <div class="work-card-title">Enterprise E-Commerce System</div>
+              <div class="work-card-sub">Systems Limited Case Study · EIS</div>
+            </div>
+            <a href="projects.html" class="arrow-btn" title="View Project">↗</a>
+          </div>
+          <div class="work-card-emoji">🏢</div>
+          <div class="work-card-bottom">
+            <p style="color:rgba(255,255,255,0.75); font-size:0.88rem; line-height:1.6;">
+              Full-stack MVP with 4 integrated UIs: Customer Portal, Admin Dashboard, 
+              Delivery App & Warehouse System. 15+ BPMN processes modelled.
+            </p>
+            <div class="work-card-tags">
+              <span class="badge badge-dark">HTML/CSS/JS</span>
+              <span class="badge badge-dark">SQL</span>
+              <span class="badge badge-dark">BPMN</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card blue-card anim-fade-up delay-3">
+          <div class="work-card-top">
+            <div>
+              <div class="work-card-title">Crypto Market Dynamics</div>
+              <div class="work-card-sub">Econometric Research Paper</div>
+            </div>
+            <a href="projects.html" class="arrow-btn" title="View Project">↗</a>
+          </div>
+          <div class="work-card-emoji">📊</div>
+          <div class="work-card-bottom">
+            <p style="color:rgba(255,255,255,0.75); font-size:0.88rem; line-height:1.6;">
+              Bitcoin & Ethereum as safe havens? Analyzed using GARCH, VAR, VECM, 
+              ARDL models and Granger causality tests in a published research paper.
+            </p>
+            <div class="work-card-tags">
+              <span class="badge badge-dark">Stata</span>
+              <span class="badge badge-dark">EViews</span>
+              <span class="badge badge-dark">GARCH</span>
+              <span class="badge badge-dark">Excel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-card teal-card anim-fade-up delay-4">
+          <div class="work-card-top">
+            <div>
+              <div class="work-card-title">Planet Beyond FinTech</div>
+              <div class="work-card-sub">Entrepreneurial Business Plan</div>
+            </div>
+            <a href="projects.html" class="arrow-btn" title="View Project">↗</a>
+          </div>
+          <div class="work-card-emoji">💡</div>
+          <div class="work-card-bottom">
+            <p style="color:rgba(255,255,255,0.75); font-size:0.88rem; line-height:1.6;">
+              Comprehensive analysis of a Pakistani fintech startup: Porter's Five Forces, 
+              feasibility assessment, and bootstrap marketing plan with social strategy.
+            </p>
+            <div class="work-card-tags">
+              <span class="badge badge-dark">Strategy</span>
+              <span class="badge badge-dark">Market Analysis</span>
+              <span class="badge badge-dark">BPMN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Sumyyah Saeed</p>
+      <p class="footer-tagline">FinTech Student · Blockchain Developer · Data Analyst · Islamabad, Pakistan</p>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/sumyyah-saeed-b33128b" target="_blank" class="social-btn social-btn-dark" title="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="https://github.com/i235567-boop" target="_blank" class="social-btn social-btn-dark" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        </a>
+        <a href="mailto:i235567@isb.nu.edu.pk" class="social-btn social-btn-dark" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+      <div class="divider-footer"></div>
+      <p class="footer-bottom">© 2024 Sumyyah Saeed · FAST NUCES Islamabad · BSFT 2023–2027</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+</body>
+</html>

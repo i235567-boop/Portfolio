@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Goals — Sumyyah Saeed</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    .goals-banner{
+      background: var(--bg-dark);
+      border-radius: var(--radius-card);
+      padding: 60px 52px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .goals-banner::before{
+      content: '';
+      position: absolute;
+      width: 350px;
+      height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.25) 0%, transparent 70%);
+      top: -100px;
+      right: -80px;
+    }
+
+    .goals-banner::after{
+      content: '';
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+      bottom: -80px;
+      left: -60px;
+    }
+
+    .quote-mark{
+      font-family: 'Syne', sans-serif;
+      font-size: 5rem;
+      line-height: 0.6;
+      color: var(--accent-violet);
+      opacity: 0.6;
+      display: block;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .goals-banner blockquote{
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.4;
+      max-width: 720px;
+      margin: 0 auto 20px;
+      font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .goals-banner .quote-source{
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.5);
+      font-style: normal;
+      position: relative;
+      z-index: 1;
+    }
+
+    .goals-columns{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .goals-card{
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .goals-card-short{
+      border-top: 4px solid rgb(97, 20, 97); 
+    }
+    .goals-card-long{
+      border-top: 4px solid rgb(63, 63, 177); 
+    }
+
+    .goals-card-header{
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .goals-card-header h3{
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .goals-card-header p{
+      font-size: 0.85rem;
+    }
+
+    .goals-list{
+      padding: 24px 32px 32px;
+      counter-reset: goals-counter;
+    }
+
+    .goal-item{
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+      counter-increment: goals-counter;
+    }
+
+    .goal-item:last-child{ 
+      margin-bottom: 0; 
+    }
+
+    .goal-number{
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .goal-number-short{
+      background: #EDE9FE;
+      color: rgb(97, 20, 97);
+    }
+
+    .goal-number-long{
+      background: #EFF6FF;
+      color: rgb(63, 63, 177);
+    }
+
+    .goal-text h4{
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .goal-text p{
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .roadmap-section{
+      background: white;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+    }
+
+    .roadmap-section h3{
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 28px;
+    }
+
+    .roadmap-track{
+      display: flex;
+      gap: 0;
+      position: relative;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .roadmap-step{
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      position: relative;
+    }
+
+    .roadmap-step::after{
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      right: -50%;
+      height: 2px;
+      background: var(--border-color);
+      z-index: 0;
+    }
+
+    .roadmap-step:last-child::after{ 
+      display: none; 
+    }
+
+    .roadmap-dot{
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      position: relative;
+      z-index: 1;
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--border-color);
+    }
+
+    .roadmap-step.done .roadmap-dot{
+      background: var(--accent-violet); box-shadow: 0 0 0 3px rgba(124,58,237,0.2); 
+    }
+    .roadmap-step.active .roadmap-dot{
+      background: var(--accent-blue); box-shadow: 0 0 0 3px rgba(37,99,235,0.2); 
+    }
+    .roadmap-step.next .roadmap-dot{
+      background: var(--bg-page); box-shadow: 0 0 0 3px var(--border-color); 
+    }
+    .roadmap-step.far .roadmap-dot{
+      background: var(--bg-page); box-shadow: 0 0 0 3px var(--border-color); 
+    }
+
+    .roadmap-step h5{
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .roadmap-step p{
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      padding: 0 8px;
+    }
+
+    .cta-banner{
+      background: var(--gradient-card);
+      border-radius: var(--radius-card);
+      padding: 52px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before{
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      top: -100px;
+      right: -80px;
+    }
+
+    .cta-banner h2{
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner p{
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-banner .cta-btns{
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 640px){
+      .goals-banner { padding: 40px 24px; }
+      .goals-columns { grid-template-columns: 1fr; }
+      .roadmap-track { flex-direction: column; align-items: flex-start; }
+      .roadmap-step::after { display: none; }
+      .roadmap-step { display: flex; gap: 14px; text-align: left; align-items: flex-start; }
+      .roadmap-dot { margin: 0; flex-shrink: 0; }
+      .cta-banner { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-dot">SS</div>
+        Sumyyah Saeed
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="goals.html" class="active">Goals</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="goals.html" class="active">Goals</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="tag">Career Goals</div>
+      <h1>Where I'm Headed</h1>
+      <p>Short-term milestones, long-term ambitions, and the unwavering drive to build what matters.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <div class="goals-banner anim-scale-in">
+        <span class="quote-mark">"</span>
+        <blockquote>
+          The best way to predict the future is to build it — 
+          one smart contract, one model, one system at a time.
+        </blockquote>
+        <p class="quote-source">— Sumyyah Saeed's guiding principle</p>
+      </div>
+
+      <div class="goals-columns">
+
+        <div class="goals-card goals-card-short anim-fade-up delay-1">
+          <div class="goals-card-header">
+            <h3>⚡ Short-Term Goals</h3>
+            <p>Next 1–2 years — completing my degree and entering the industry</p>
+          </div>
+          <div class="goals-list">
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-short">01</div>
+              <div class="goal-text">
+                <h4>Master Full-Stack Web3 Development</h4>
+                <p>Complete Node.js, Express.js, and React.js while deepening Solidity expertise — build production-ready dApps from scratch.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-short">02</div>
+              <div class="goal-text">
+                <h4>Graduate with First-Class Honours</h4>
+                <p>Maintain my CGPA above 3.9 and secure a strong academic record in the BSFT program at FAST NUCES.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-short">03</div>
+              <div class="goal-text">
+                <h4>Secure a Web3 / FinTech Internship</h4>
+                <p>Land a technical internship at a blockchain company, fintech startup, or financial institution in Pakistan or internationally.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-short">04</div>
+              <div class="goal-text">
+                <h4>Publish More Research</h4>
+                <p>Expand on my cryptocurrency research paper — explore DeFi risk modelling, tokenomics, or AI-driven financial analytics.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-short">05</div>
+              <div class="goal-text">
+                <h4>Contribute to Open-Source Blockchain Projects</h4>
+                <p>Actively contribute to open-source Web3 projects on GitHub — building visibility and real-world impact.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="goals-card goals-card-long anim-fade-up delay-2">
+          <div class="goals-card-header">
+            <h3>🎯 Long-Term Goals</h3>
+            <p>5–10 years — shaping the future of financial technology</p>
+          </div>
+          <div class="goals-list">
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-long">01</div>
+              <div class="goal-text">
+                <h4>Lead Blockchain Innovation at Scale</h4>
+                <p>Hold a senior role as a Blockchain Architect or Web3 Product Lead at a global fintech firm, building infrastructure that redefines financial access.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-long">02</div>
+              <div class="goal-text">
+                <h4>Found a Pakistan-Based FinTech Startup</h4>
+                <p>Build a FinTech venture that addresses real financial inclusion challenges in Pakistan using DeFi, smart contracts, and data-driven models.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-long">03</div>
+              <div class="goal-text">
+                <h4>Pursue Postgraduate Research (MSc / PhD)</h4>
+                <p>Earn a Master's or PhD in Financial Technology, Computer Science, or Computational Finance from a top international institution.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-long">04</div>
+              <div class="goal-text">
+                <h4>Mentor the Next Generation of FinTech Talent</h4>
+                <p>Design curriculum and mentor students in blockchain, DeFi, and fintech — continuing the teaching tradition I started as a TA at FAST.</p>
+              </div>
+            </div>
+
+            <div class="goal-item">
+              <div class="goal-number goal-number-long">05</div>
+              <div class="goal-text">
+                <h4>Drive Policy at the Intersection of Regulation & Web3</h4>
+                <p>Contribute to research and advisory work that helps governments and institutions design smart, forward-thinking digital finance regulations.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div class="roadmap-section anim-fade-up delay-2">
+        <h3>🗺️ My Career Roadmap</h3>
+        <div class="roadmap-track">
+          <div class="roadmap-step done">
+            <div class="roadmap-dot">✓</div>
+            <h5>2023–2024</h5>
+            <p>FAST Enrollment, Dean's List, OGDCL Internship, TA Role</p>
+          </div>
+          <div class="roadmap-step active">
+            <div class="roadmap-dot">●</div>
+            <h5>2025–2026</h5>
+            <p>dApp Development, Research Publication, Full-Stack Learning</p>
+          </div>
+          <div class="roadmap-step next">
+            <div class="roadmap-dot">○</div>
+            <h5>2026–2027</h5>
+            <p>Web3 Internship, Graduation, Industry Entry</p>
+          </div>
+          <div class="roadmap-step far">
+            <div class="roadmap-dot">○</div>
+            <h5>2028–2030</h5>
+            <p>Senior Role / Startup Founding / Postgraduate Research</p>
+          </div>
+          <div class="roadmap-step far">
+            <div class="roadmap-dot">○</div>
+            <h5>2030+</h5>
+            <p>FinTech Leadership, Policy Impact, Mentorship</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner anim-fade-up delay-3">
+        <h2>Ready to Build the Future of Finance Together?</h2>
+        <p>
+          Whether you're looking for a blockchain developer, a data analyst, a research 
+          collaborator, or a driven FinTech professional — I'd love to connect.
+        </p>
+        <div class="cta-btns">
+          <a href="contact.html" class="btn btn-outline-light">Get In Touch →</a>
+          <a href="projects.html" class="btn" style="background:white; color:var(--accent-violet);">See My Work</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Sumyyah Saeed</p>
+      <p class="footer-tagline">FinTech Student · Blockchain Developer · Data Analyst · Islamabad, Pakistan</p>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/sumyyah-saeed-b33128b" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/i235567-boop" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        <a href="mailto:i235567@isb.nu.edu.pk" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      </div>
+      <div class="divider-footer"></div>
+      <p class="footer-bottom">© 2024 Sumyyah Saeed · FAST NUCES Islamabad · BSFT 2023–2027</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">↑</button>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — Sumyyah Saeed</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+
+    .filter-bar{
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn{
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 22px;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--border-color);
+      background: white;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover, .filter-btn.active{
+      background: rgb(97, 20, 97);
+      color: white;
+      border-color: rgb(97, 20, 97);
+    }
+
+    .gallery-grid{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item{
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover{
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .gallery-img-wrap{
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+
+    .gallery-placeholder{
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-placeholder{
+      transform: scale(1.06);
+    }
+
+    .gallery-img-wrap img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-img-wrap img{
+      transform: scale(1.06);
+    }
+
+    .gallery-caption{
+      padding: 16px 20px 20px;
+    }
+
+    .gallery-caption .cat-tag{
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gallery-caption h4{
+      font-family: 'Syne', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .gallery-caption p{
+      font-size: 0.83rem;
+      line-height: 1.55;
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-dot">SS</div>
+        Sumyyah Saeed
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="goals.html">Goals</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <a href="index.html">Home</a>
+      <a href="profile.html">Profile</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="goals.html">Goals</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <div class="tag">Gallery</div>
+      <h1>Moments & Milestones</h1>
+      <p>A visual collection of projects, academic life, professional experiences, and personal interests.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <!-- FILTER BUTTONS -->
+      <!-- (These are visual only — for full filtering you'd add JS, but the buttons look great) -->
+      
+
+      <!-- PHOTO GRID -->
+      <!--
+        ╔═══════════════════════════════════════════════════════╗
+        ║  📸 IMAGE INSTRUCTIONS FOR EACH GALLERY ITEM          ║
+        ║                                                        ║
+        ║  To add a real photo, replace the <div class=          ║
+        ║  "gallery-placeholder bg-xxx">🔗</div> with:           ║
+        ║  <img src="images/your-photo.jpg" alt="description" /> ║
+        ║                                                        ║
+        ║  SUGGESTED IMAGES TO ADD:                             ║
+        ║  1. Screenshot of Cosmic Odyssey dApp UI              ║
+        ║  2. Your Sepolia testnet deployment screenshot        ║
+        ║  3. Photo of yourself at FAST campus                  ║
+        ║  4. Screenshot of your BPMN diagrams                  ║
+        ║  5. OGDCL internship certificate / office photo       ║
+        ║  6. Your econometric analysis output (Stata/EViews)   ║
+        ║  7. PowerBI dashboard screenshot                      ║
+        ║  8. A photo from your teaching assistant session      ║
+        ║  9. Any hobby/personal photo (reading, coding, etc.)  ║
+        ║  10. Dean's list certificate or recognition           ║
+        ╚═══════════════════════════════════════════════════════╝
+      -->
+
+      <div class="gallery-grid">
+
+        <!-- Item 1: Cosmic Odyssey dApp -->
+        <div class="gallery-item anim-fade-up delay-1">
+          <div class="gallery-img-wrap">
+            <img src="gallery/cosmic-dapp.jpg" alt="Cosmic Odyssey dApp" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-violet">Blockchain</span>
+            <h4>Cosmic Odyssey DAO Interface</h4>
+            <p>Frontend UI of my full-stack dApp — ERC-20 token, staking, DAO governance deployed on Sepolia Testnet.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-2">
+          <div class="gallery-img-wrap">
+            <img src="gallery/solidity-code.png" alt="Solidity Smart Contract" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-blue">Web3</span>
+            <h4>Smart Contract — Solidity</h4>
+            <p>8+ smart contract functions including minting, staking, burn, and DAO voting written in Solidity on Remix IDE.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-3">
+          <div class="gallery-img-wrap">
+            <!--
+              📸 ADD IMAGE: Screenshot of your Stata/EViews econometric output
+              Replace below div with: <img src="images/econometrics.png" alt="Econometric Research" />
+            -->
+            <img src="gallery/econometrics.png" alt="Econometric Research" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-blue">Research</span>
+            <h4>Cryptocurrency Econometric Research</h4>
+            <p>GARCH, VAR, VECM models applied to Bitcoin & Ethereum price dynamics. Published academic paper.</p>
+          </div>
+        </div>
+
+        <!-- Item 4: Enterprise System BPMN -->
+        <div class="gallery-item anim-fade-up delay-4">
+          <div class="gallery-img-wrap">
+            <img src="gallery/bpmn.png" alt="BPMN Diagrams" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-teal">Enterprise Systems</span>
+            <h4>BPMN Process Mapping</h4>
+            <p>15+ key business processes modelled using BPMN notation for the Systems Limited e-commerce case study.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-1">
+          <div class="gallery-img-wrap">
+            <img src="gallery/ogdcl.jpg" alt="OGDCL Internship" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-gold">Experience</span>
+            <h4>OGDCL Finance Internship</h4>
+            <p>Rotated across Finance & Accounts at Pakistan's largest public oil & gas company. SAP, Excel, Joint Ventures.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-2">
+          <div class="gallery-img-wrap">
+            <img src="gallery/ta-teaching.jpg" alt="Teaching Assistant" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-green">Academic</span>
+            <h4>Teaching Assistant — 4 Courses</h4>
+            <p>TA for Data Analysis I & II, Engineering Economics, and Fundamentals of Accounting at FAST Islamabad.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-3">
+          <div class="gallery-img-wrap">
+            <img src="gallery/deans-list.png" alt="Dean's List Honor" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-violet">Academic</span>
+            <h4>Dean's & Rector's List of Honor</h4>
+            <p>Recognized for exceptional academic performance across all 5 semesters with CGPA 3.92 and SGPA 4.0.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-4">
+          <div class="gallery-img-wrap">
+            <img src="gallery/powerbi.png" alt="PowerBI Dashboard" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-blue">Data Analytics</span>
+            <h4>Data Visualization — Power BI</h4>
+            <p>Financial dashboards, time-series charts, and KPI visualizations built using Power BI and Advanced Excel.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-1">
+          <div class="gallery-img-wrap">
+            <img src="sumyyah.jpg" alt="Sumyyah Saeed — Professional" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-teal">Personal</span>
+            <h4>Sumyyah Saeed</h4>
+            <p>BSFT student, blockchain developer, data analyst, and Teaching Assistant at FAST NUCES, Islamabad.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-2">
+          <div class="gallery-img-wrap">
+            <img src="gallery/excel-tool.png" alt="Financial Tool" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-green">Finance</span>
+            <h4>Financial Statements Analysis Tool</h4>
+            <p>Ratio analysis and forecasting tool built with MS Excel and SPSS for financial performance evaluation.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-3">
+          <div class="gallery-img-wrap">
+            <img src="gallery/fintech-plan.png" alt="FinTech Business Plan" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-violet">Entrepreneurship</span>
+            <h4>Planet Beyond FinTech Business Plan</h4>
+            <p>Porter's Five Forces, BMC, market analysis and bootstrap marketing strategy for a Pakistani fintech startup.</p>
+          </div>
+        </div>
+
+        <div class="gallery-item anim-fade-up delay-4">
+          <div class="gallery-img-wrap">
+            <!--
+              📸 ADD IMAGE: A personal photo — e.g., you reading, at a coffee shop, outdoors in Islamabad
+              Replace below div with: <img src="images/personal.jpg" alt="Personal" />
+            -->
+            <img src="gallery/personal.png" alt="Personal" />
+          </div>
+          <div class="gallery-caption">
+            <span class="cat-tag badge badge-blue">Interests</span>
+            <h4>Coding & Continuous Learning</h4>
+            <p>Currently expanding into Node.js, Express.js, React.js, and MS Visio. Always building, always learning.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-name">Sumyyah Saeed</p>
+      <p class="footer-tagline">FinTech Student · Blockchain Developer · Data Analyst · Islamabad, Pakistan</p>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/sumyyah-saeed-b33128b" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://github.com/i235567-boop" target="_blank" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></a>
+        <a href="mailto:i235567@isb.nu.edu.pk" class="social-btn social-btn-dark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+      </div>
+      <div class="divider-footer"></div>
+      <p class="footer-bottom">© 2024 Sumyyah Saeed · FAST NUCES Islamabad · BSFT 2023–2027</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop">↑</button>
+  
+</body>
+</html>
